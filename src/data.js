@@ -19,6 +19,7 @@ function U(id, name, cls, age, cost, time, hp, atk, armor, speed, range, rof, lo
 }
 export const UNITS = {
   villager: U('villager', 'Köylü', 'civil', 0, { food: 40 }, 18, 25, 3, 0, 2.2, 0, 1.5, 6, 1, {}, null, '🧑‍🌾', 'Kaynak toplar, bina kurar ve onarır.'),
+  commander: U('commander', 'Komutan', 'cavalry', 0, { food: 1000, gold: 1000 }, 45, 500, 45, 5, 2.5, 0, 1.4, 9, 2, { building: 2, siege: 2 }, null, '👑', 'Tek başına 10 askere bedel atlı kılıç ustası. Yakınındaki dost piyadelere bonus verir; attan inip binebilir.'),
   spearman: U('spearman', 'Mızrakçı', 'infantry', 0, { food: 30, wood: 20 }, 18, 45, 4, 0, 2.3, 0, 1.4, 6, 1, { cavalry: 2.5 }, null, '🔱', 'Ucuz piyade. Süvariye karşı güçlü.'),
   swordsman: U('swordsman', 'Kılıç Ustası', 'infantry', 1, { food: 45, gold: 25 }, 22, 60, 7, 1, 2.2, 0, 1.4, 6, 1, { building: 1.5, siege: 1.5 }, null, '⚔️', 'Dengeli yakın dövüş piyadesi.'),
   archer: U('archer', 'Okçu', 'ranged', 1, { wood: 40, gold: 25 }, 22, 35, 5, 0, 2.3, 5, 1.8, 7, 1, { infantry: 1.4 }, 'arrow', '🏹', 'Menzilli birlik. Piyadeye karşı etkili.'),
@@ -64,7 +65,7 @@ function B(id, name, age, cost, time, hp, size, popCap, trains, researches, drop
   return { id, name, age, cost, time, hp, size, popCap, trains, researches, dropoff, atk, range, los, icon, desc };
 }
 export const BUILDINGS = {
-  towncenter: B('towncenter', 'Şehir Merkezi', 0, { wood: 400, stone: 200 }, 90, 2400, 4, 5, ['villager'], ['basket', 'loom', 'wheelbarrow', 'feltvest', 'backpack'], RES.slice(), 6, 7, 10, '🏛️', 'Köylü üretir, kaynak teslim alınır, çağ atlanır.'),
+  towncenter: B('towncenter', 'Şehir Merkezi', 0, { wood: 400, stone: 200 }, 90, 2400, 4, 5, ['villager', 'commander'], ['basket', 'loom', 'wheelbarrow', 'feltvest', 'backpack'], RES.slice(), 6, 7, 10, '🏛️', 'Köylü üretir, kaynak teslim alınır, çağ atlanır.'),
   house: B('house', 'Ev', 0, { wood: 30 }, 15, 500, 2, 5, [], [], null, 0, 0, 4, '🏠', '+5 nüfus kapasitesi.'),
   farm: B('farm', 'Tarla', 1, { wood: 150 }, 30, 600, 3, 0, [], ['plow', 'crop', 'irrigation', 'fertilizer', 'thresher'], null, 0, 0, 3, '🌾', 'Ortada ambar, çevresinde 8 parsel: her parselde bir çiftçi ekip biçer, ürünü ambara taşır. Tarım geliştirmeleri ambarda araştırılır.'),
   barracks: B('barracks', 'Kışla', 0, { wood: 125 }, 30, 1200, 3, 0, ['spearman', 'swordsman', 'heavyinf', 'musketeer', 'rifleman', 'bayonet', 'guardsman'], ['drill', 'forcedmarch', 'bayonetdrill', 'guardregiment'], null, 0, 0, 6, '⚔️', 'Piyade birlikleri üretir.'),
